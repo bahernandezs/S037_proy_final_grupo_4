@@ -1,0 +1,29 @@
+name: CI
+
+# Corre lint y pruebas en cada push y en cada pull request.
+# El job falla si falla el lint o si falla la suite.
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-y-pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint (models, services, routes)
+        run: npm run lint
+
+      # Se ejecuta aunque el lint haya fallado, para ver ambos resultados.
+      - name: Pruebas
+        if: ${{ !cancelled() }}
+        run: npm test

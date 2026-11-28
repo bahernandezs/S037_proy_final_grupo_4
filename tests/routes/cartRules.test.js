@@ -58,7 +58,9 @@ describe('Carrito - reglas de alta y pertenencia (Integrante 1)', () => {
     request(app).post(`/api/carts/${cartId}/items`).send(body);
 
   // R-CART-01 / clase: inválida (cero, que además es el límite inferior excluido)
-  it('R-CART-01 [inválida]: quantity 0 en producto con inventory 5 → error y el carrito no gana ninguna línea', async () => {
+  // it.failing: hallazgo conocido de A1. La aserción no se modifica: el servidor incumple la regla y se espera el fallo.
+  // Si el servidor se corrige, esta prueba fallará y debe volver a it().
+  it.failing('R-CART-01 [inválida]: quantity 0 en producto con inventory 5 → error y el carrito no gana ninguna línea', async () => {
     const res = await addItem(cart.id, { productId: product.id, quantity: 0 });
 
     // Oráculo: la regla dice "no se agrega" → error 4xx y ningún ítem guardado
@@ -72,7 +74,9 @@ describe('Carrito - reglas de alta y pertenencia (Integrante 1)', () => {
   });
 
   // R-CART-01 / clase: inválida (negativo)
-  it('R-CART-01 [inválida]: quantity -3 en producto con inventory 5 → error y el carrito no gana ninguna línea', async () => {
+  // it.failing: hallazgo conocido de A1. La aserción no se modifica: el servidor incumple la regla y se espera el fallo.
+  // Si el servidor se corrige, esta prueba fallará y debe volver a it().
+  it.failing('R-CART-01 [inválida]: quantity -3 en producto con inventory 5 → error y el carrito no gana ninguna línea', async () => {
     const res = await addItem(cart.id, { productId: product.id, quantity: -3 });
 
     expect(res.status).toBe(400);
@@ -138,7 +142,9 @@ describe('Carrito - reglas de alta y pertenencia (Integrante 1)', () => {
   });
 
   // EXTRA (opcional): R-CART-04 / clase: inválida. Descártenla si prefieren quedarse con 4.
-  it('R-CART-04 [inválida, cruce de carritos]: PUT al ítem del carrito A usando la URL del carrito B → se rechaza y la cantidad del ítem sigue en 2', async () => {
+  // it.failing: hallazgo conocido de A1. La aserción no se modifica: el servidor incumple la regla y se espera el fallo.
+  // Si el servidor se corrige, esta prueba fallará y debe volver a it().
+  it.failing('R-CART-04 [inválida, cruce de carritos]: PUT al ítem del carrito A usando la URL del carrito B → se rechaza y la cantidad del ítem sigue en 2', async () => {
     const otroCarrito = await Cart.create({ userId: 2 });
     const item = await CartItem.create({
       cartId: cart.id,

@@ -6,6 +6,9 @@
     "test": "jest",
     "lint": "npx eslint models services routes",
     "test:coverage": "jest --coverage --detectOpenHandles --forceExit",
+    "mutation": "node scripts/mutation.js own",
+    "mutation:model-raw": "node scripts/mutation.js model-raw",
+    "mutation:model-reviewed": "node scripts/mutation.js model-reviewed",
     "start": "nodemon server.js"
   },
   "keywords": [],
@@ -30,6 +33,11 @@
     "supertest": "^7.0.0"
   },
   "jest": {
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/tests-model/",
+      "/.stryker-tmp/"
+    ]
   }
 }

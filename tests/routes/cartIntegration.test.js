@@ -80,7 +80,9 @@ describe('Integración carrito ↔ productos ↔ categorías', () => {
   });
 
   // HALLAZGO H1: el servidor responde 201 y guarda un CartItem con quantity -1 (subtotal -100, total -125); también acepta quantity 0.
-  it('R1 cantidad — inválida: quantity -1 con producto válido se rechaza y el carrito sigue vacío', async () => {
+  // it.failing: hallazgo conocido de A1. La aserción no se modifica: el servidor incumple la regla y se espera el fallo.
+  // Si el servidor se corrige, esta prueba fallará y debe volver a it().
+  it.failing('R1 cantidad — inválida: quantity -1 con producto válido se rechaza y el carrito sigue vacío', async () => {
     const category = await createCategory('Electronics');
     const product = await createProduct({
       name: 'Laptop', price: 100, inventory: 5, taxRate: 0.25, categoryId: category.id,
@@ -105,7 +107,9 @@ describe('Integración carrito ↔ productos ↔ categorías', () => {
   });
 
   // HALLAZGO H2: PUT /cart/2/items/1 responde 200 y cambia a 4 el ítem del carrito 1; el servidor ignora :cartId (DELETE igual: 204 y borra el ítem ajeno).
-  it('R3 pertenencia — inválida: PUT /cart/2/items/1 con un ítem del carrito 1 no modifica el ítem', async () => {
+  // it.failing: hallazgo conocido de A1. La aserción no se modifica: el servidor incumple la regla y se espera el fallo.
+  // Si el servidor se corrige, esta prueba fallará y debe volver a it().
+  it.failing('R3 pertenencia — inválida: PUT /cart/2/items/1 con un ítem del carrito 1 no modifica el ítem', async () => {
     const category = await createCategory('Electronics');
     const product = await createProduct({
       name: 'Laptop', price: 100, inventory: 10, taxRate: 0.25, categoryId: category.id,
@@ -171,7 +175,9 @@ describe('Integración carrito ↔ productos ↔ categorías', () => {
   });
 
   // HALLAZGO H3 (regla inferida del redondeo al centavo del cobro): itemTax y totalTax salen 14.000000000000002 en vez de 14; total sí da 214.
-  it('R4 total de consulta — válida (decimal no binario): 2×100 con taxRate 0.07 da impuesto 14 y total 214', async () => {
+  // it.failing: hallazgo conocido de A1. La aserción no se modifica: el servidor incumple la regla y se espera el fallo.
+  // Si el servidor se corrige, esta prueba fallará y debe volver a it().
+  it.failing('R4 total de consulta — válida (decimal no binario): 2×100 con taxRate 0.07 da impuesto 14 y total 214', async () => {
     const category = await createCategory('Electronics');
     const product = await createProduct({
       name: 'Laptop', price: 100, inventory: 10, taxRate: 0.07, categoryId: category.id,

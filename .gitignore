@@ -163,3 +163,7 @@ vite.config.ts.timestamp-*
 /docs/propuesta-correcciones-informe-A1.md
 
 /A1-entrega.zip
+
+# Stryker (carpeta temporal)
+.stryker-tmp/
+reports/stryker/latest/
