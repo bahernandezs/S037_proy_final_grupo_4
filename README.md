@@ -175,7 +175,7 @@ Las pruebas de integración del carrito usan la aplicación real (`app.js`) con 
 
 ## Lint y CI (A2)
 
-`npm run lint` revisa `models`, `services` y `routes` con `eslint:recommended` y debe terminar con código 0. El workflow `.github/workflows/ci.yml` corre `npm ci`, `npm run lint` y `npm test` (Node 22) en cada push y en cada pull request; el job falla si falla el lint o la suite.
+`npm run lint` revisa `models`, `services` y `routes` con `eslint:recommended` y debe terminar con código 0. El workflow `.github/workflows/ci.yaml` corre `npm ci`, `npm run lint` y `npm test` (Node 22) en cada push y en cada pull request; el job falla si falla el lint o la suite.
 
 ## Ejecutar mutation testing con stryker (A2)
 
@@ -183,11 +183,11 @@ Stryker muta únicamente `services/pricing.js` (configuración en `stryker.confi
 
 | Columna | Comando | Pruebas | Reporte |
 | --- | --- | --- | --- |
-| Suite propia | `npm run mutation` | `tests/` | `reports/stryker/own/` |
+| Suite propia | `npm run mutation` | `tests/` (sin `tests/property/`) | `reports/stryker/own/` |
 | Modelo tal cual | `npm run mutation:model-raw` | `tests-model/raw/` | `reports/stryker/model-raw/` |
 | Modelo revisado | `npm run mutation:model-reviewed` | `tests-model/reviewed/` | `reports/stryker/model-reviewed/` |
 
-`npm test` no ejecuta `tests-model/`. Cada corrida deja `mutation.html` y `mutation.json` en su carpeta de reporte.
+`npm test` no ejecuta `tests-model/`, pero sí `tests/property/` (propiedades sobre `priceCheckout`, semilla fija); esa carpeta no entra en ninguna columna de Stryker. Cada corrida deja `mutation.html` y `mutation.json` en su carpeta de reporte.
 
 ### Revisión de entrega A1
 
