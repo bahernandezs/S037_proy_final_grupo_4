@@ -5,8 +5,10 @@
 //
 // Se usa el testMatch POR DEFECTO de Jest (el mismo de `npm test`) y se filtra con
 // testPathIgnorePatterns, para que la selección funcione igual en Windows y en Linux.
+// tests/property/ queda fuera de las tres columnas: la propiedad es otra técnica (sección 7)
+// y así las columnas comparan solo pruebas por ejemplo.
 const ignoreBySuite = {
-  own: ['/node_modules/', '/tests-model/'],
+  own: ['/node_modules/', '/tests-model/', '/tests/property/'],
   'model-raw': ['/node_modules/', '/tests/', '/tests-model/reviewed/'],
   'model-reviewed': ['/node_modules/', '/tests/', '/tests-model/raw/'],
 };
