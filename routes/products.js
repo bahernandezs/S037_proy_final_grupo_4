@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const ProductService = require('../services/productService');
+const { Op } = require('sequelize');
 
 // Create a product
 router.post('/', async (req, res) => {
@@ -48,7 +49,8 @@ router.get('/categories', async (req, res) => {
     const options = {
       sort: req.query.sort,
       limit: req.query.limit,
-      offset: req.query.offset
+      offset: req.query.offset,
+      limit: req.query.limit
     };
     
     const products = await ProductService.getProductsByCategories(
