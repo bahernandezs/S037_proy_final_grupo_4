@@ -163,7 +163,7 @@ npm run test:coverage
 
 ### Resultado esperado de `npm test`
 
-`npm test` puede terminar con pruebas en rojo. Cinco fallos corresponden a incumplimientos explícitos de cantidad o pertenencia (H1, H2 y H4). H3 registra una diferencia numérica del GET cuya expectativa de redondeo no está fijada por este README y requiere acuerdo sobre el contrato. Las aserciones se conservan para permitir esa revisión. Los hallazgos están documentados en `docs/aporte-integrante3.md` y en el informe.
+`npm test` termina en verde. Seis pruebas de A1 están marcadas con `it.failing`: documentan hallazgos que el servidor todavía incumple. Cinco corresponden a incumplimientos explícitos de cantidad o pertenencia (H1, H2 y H4). La sexta (H3) registra una diferencia numérica del GET cuya expectativa de redondeo no está fijada por este README y requiere acuerdo sobre el contrato. Las aserciones no se modificaron. Si el servidor se corrige, esa prueba falla y debe volver a `it`.
 
 Para correr solo un archivo, por ejemplo las pruebas de integración del carrito:
 
@@ -173,15 +173,21 @@ npx jest tests/routes/cartIntegration.test.js
 
 Las pruebas de integración del carrito usan la aplicación real (`app.js`) con los prefijos reales `/cart`, `/products` y `/categories`, sin prefijo de arnés.
 
-## Ejecutar mutation testing con stryker
+## Lint y CI (A2)
 
-Para ejecutar mutation testing con stryker, deben ejecutar el siguiente comando:
+`npm run lint` revisa `models`, `services` y `routes` con `eslint:recommended` y debe terminar con código 0. El workflow `.github/workflows/ci.yml` corre `npm ci`, `npm run lint` y `npm test` (Node 22) en cada push y en cada pull request; el job falla si falla el lint o la suite.
 
-```bash
-npx stryker run
-```
+## Ejecutar mutation testing con stryker (A2)
 
-Eso generará un reporte en el archivo `reports/mutation.html` que pueden abrir con cualquier navegador.
+Stryker muta únicamente `services/pricing.js` (configuración en `stryker.config.json`; no se excluye otro código para subir el score). Stryker exige que la corrida inicial esté en verde. Las tres columnas del informe se corren con ese mismo archivo de configuración; solo cambia el conjunto de pruebas que se ejecuta:
+
+| Columna | Comando | Pruebas | Reporte |
+| --- | --- | --- | --- |
+| Suite propia | `npm run mutation` | `tests/` | `reports/stryker/own/` |
+| Modelo tal cual | `npm run mutation:model-raw` | `tests-model/raw/` | `reports/stryker/model-raw/` |
+| Modelo revisado | `npm run mutation:model-reviewed` | `tests-model/reviewed/` | `reports/stryker/model-reviewed/` |
+
+`npm test` no ejecuta `tests-model/`. Cada corrida deja `mutation.html` y `mutation.json` en su carpeta de reporte.
 
 ### Revisión de entrega A1
 

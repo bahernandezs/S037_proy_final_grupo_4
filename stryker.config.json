@@ -1,23 +1,26 @@
 {
   "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
-  "_comment": "Archivo de configuración de Stryker para mutaciones en el proyecto.",
+  "_comment": "A2: se muta SOLO services/pricing.js (servicio con pruebas en A1). No se excluye ningún otro código del sistema para subir el score. Las tres columnas del informe usan este mismo archivo; MUTATION_SUITE (ver scripts/mutation.js y jest.mutation.config.js) solo elige qué pruebas se ejecutan.",
   "packageManager": "npm",
+  "testRunner": "jest",
+  "jest": {
+    "configFile": "jest.mutation.config.js",
+    "enableFindRelatedTests": true
+  },
+  "coverageAnalysis": "perTest",
+  "mutate": [
+    "services/pricing.js"
+  ],
   "reporters": [
     "html",
+    "json",
     "clear-text",
     "progress"
   ],
-  "testRunner": "jest",
-  "jest": {
-    "enableFindRelatedTests": true
+  "htmlReporter": {
+    "fileName": "reports/stryker/latest/mutation.html"
   },
-  "testRunner_comment": "Take a look at https://stryker-mutator.io/docs/stryker-js/jest-runner for information about the jest plugin.",
-  "coverageAnalysis": "perTest",
-  "mutate": [
-    "./**/*.js",
-    "!tests/**/*.js",
-    "!node_modules/**/*.js",
-    "coverage/**/*.js",
-    "reports/**/*.js"
-  ]
+  "jsonReporter": {
+    "fileName": "reports/stryker/latest/mutation.json"
+  }
 }
