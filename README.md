@@ -189,6 +189,8 @@ Stryker muta únicamente `services/pricing.js` (configuración en `stryker.confi
 
 `npm test` no ejecuta `tests-model/`, pero sí `tests/property/` (propiedades sobre `priceCheckout`, semilla fija); esa carpeta no entra en ninguna columna de Stryker. Cada corrida deja `mutation.html` y `mutation.json` en su carpeta de reporte.
 
+Para reproducir la mejora de la suite propia, ejecuta `npm run mutation -- --concurrency 2` en la revisión base `df70dbb6b2134b96e94eeda770b4089461c21938` y luego en esta revisión. El JSON de la base se conserva en `reports/stryker/own-before/mutation.json` y el de la suite ampliada está en `reports/stryker/own/mutation.json`. Las pruebas nuevas están en `tests/services/pricingMutacion.edwin.test.js`.
+
 ### Revisión de entrega A1
 
 La revisión se identifica mediante `git rev-parse HEAD`. Ejecutar `npm ci` con Node v22.23.4 y después `npm test` y `npm run test:coverage`.
