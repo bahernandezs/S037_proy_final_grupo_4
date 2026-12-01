@@ -63,7 +63,7 @@ router.delete('/:cartId/items/:itemId', async (req, res) => {
 // Charge the cart once and freeze the total
 router.post('/:cartId/checkout', async (req, res) => {
   try {
-    const coupon = req.body ? req.body.coupon : undefined;
+    const coupon = req.body && req.body.hasOwnProperty('coupon') ? req.body.coupon : undefined;
     const order = await CheckoutService.checkout(req.params.cartId, coupon);
     res.status(201).json(order);
   } catch (error) {

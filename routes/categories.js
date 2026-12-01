@@ -18,4 +18,16 @@ router.get('/', async (req, res) => {
   res.json(categories);
 });
 
+// Count categories
+router.get('/count', async (req, res) => {
+  const total = await Category.count();
+  logger.info(`categories: ${total}`);
+  res.json({ total });
+});
+
+// Error handler (Express identifies it by its four parameters)
+router.use((err, req, res, next) => {
+  res.status(500).json({ error: err.message });
+});
+
 module.exports = router;
